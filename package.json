@@ -1,0 +1,21 @@
+{
+  "name": "soundcloud-player",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SoundCloud — десктопный плеер: поиск и воспроизведение треков через SoundCloud API",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "app": "electron .",
+    "server": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "npx --yes @electron/packager . SoundCloud --platform=win32 --arch=x64 --icon=build/icon.ico --out=release --overwrite --no-asar --app-version=1.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}

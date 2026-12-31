@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0e0f" />
+    <title>SoundCloud — плеер</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.29-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5h3.2v15H7zM13.8 4.5H17v15h-3.2z" /></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5.2v13.6a1 1 0 0 1-1.6.8L7.5 13.3v5.5a1 1 0 0 1-2 0V5.2a1 1 0 0 1 2 0v5.5l8.9-6.3a1 1 0 0 1 1.6.8z" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.2v13.6a1 1 0 0 0 1.6.8l8.9-6.3v5.5a1 1 0 0 0 2 0V5.2a1 1 0 0 0-2 0v5.5L7.6 4.4A1 1 0 0 0 6 5.2z" /></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22" /><path d="m18 2 4 4-4 4" /><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" /><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8" /><path d="m18 14 4 4-4 4" /></g></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></g></symbol>
+      <symbol id="i-repeat-one" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /><path d="M11 10h1v4" /></g></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3l-1.2-1.1C6 14.9 2.8 12 2.8 8.4 2.8 5.5 5 3.4 7.9 3.4c1.6 0 3.2.8 4.1 2 1-1.2 2.5-2 4.1-2 2.9 0 5.1 2.1 5.1 5 0 3.6-3.2 6.5-8 10.8L12 20.3z" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
+      <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20.3l-1.2-1.1C6 14.9 2.8 12 2.8 8.4 2.8 5.5 5 3.4 7.9 3.4c1.6 0 3.2.8 4.1 2 1-1.2 2.5-2 4.1-2 2.9 0 5.1 2.1 5.1 5 0 3.6-3.2 6.5-8 10.8L12 20.3z" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M16 16l4.3 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6a.8.8 0 0 1 1.3.6v11.6a.8.8 0 0 1-1.3.6L7.2 14.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z" /><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+      <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6a.8.8 0 0 1 1.3.6v11.6a.8.8 0 0 1-1.3.6L7.2 14.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z" /><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2V20a1 1 0 0 1-1 1h-5v-5.5h-5V21h-5a1 1 0 0 1-1-1v-8.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+      <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12.6 2.6c.4 3.6-1.9 4.9-3.4 6.8-1.3 1.7-2.1 3.4-1.3 5.4.5-1.3 1.3-2.3 2.4-3 .1 2 1.2 3 2.4 4 1.4 1.2 2.1 2.3 2.1 3.6 0 1-.4 1.9-1 2.6 2.7-.6 4.7-3.1 4.7-6.1 0-2.4-1-4.4-2.6-6.4-1.4-1.8-3.1-3.6-3.3-6.9z" /><path d="M11.5 21.9c-2.9 0-5-2.3-5-5.2 0-2.1 1.3-3.6 2.8-5.2.6-.6 1.2-1.3 1.6-2 .9 1.5 2.1 2.3 2.1 4.2 0 1-.4 1.6-1 2.3-.5.6-.9 1.1-.9 1.8 0 .9.8 1.6 1.8 1.6.6 0 1.1-.2 1.5-.6-.3 1.7-1.3 3.1-2.9 3.1z" opacity=".55" /></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 18.5h11a4 4 0 0 0 .4-8 6 6 0 0 0-11.4-1.1 4.6 4.6 0 0 0 0 9.1z" /></symbol>
+      <symbol id="i-playlist" viewBox="0 0 24 24"><path d="M4 6.5h16M4 11.5h10M4 16.5h6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /><path d="M15 17.2l5.2-3-5.2-3z" /></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="18" cy="12" r="1.8" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 2.5l1.7 5.8L17.5 10l-5.8 1.7L10 17.5l-1.7-5.8L2.5 10l5.8-1.7L10 2.5z" /><path d="M18.5 13.5l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" opacity=".75" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8M16.5 7H20M4 17h3.5M12 17h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><circle cx="14.2" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="9.7" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3.5 10v4M7.5 7.5v9M11.5 4.5v15M15.5 8v8M19.5 10.5v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></symbol>
+      <symbol id="i-dislike" viewBox="0 0 24 24"><path d="M7.5 4.5h8.2a2 2 0 0 1 1.9 1.4l1.6 5.3a1.8 1.8 0 0 1-1.7 2.3H13l.8 4.1a1.7 1.7 0 0 1-3 1.3L7.5 14.5M7.5 4.5v10M4 4.5h3.5v10H4a.8.8 0 0 1-.8-.8V5.3a.8.8 0 0 1 .8-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9" /><path d="M6.2 6.2l11.6 11.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    </svg>
+
+    <header class="topbar">
+      <a class="brand" href="/" id="brand">
+        <span class="brand-mark"><svg><use href="#i-cloud" /></svg></span>
+        <span class="brand-name">SoundCloud</span>
+      </a>
+
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <svg class="search-icon"><use href="#i-search" /></svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Ищите треки, плейлисты, исполнителей…"
+          aria-label="Поиск"
+          spellcheck="false"
+        />
+        <button type="button" class="search-clear" id="searchClear" aria-label="Очистить поиск" hidden>
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </form>
+
+      <div class="top-actions">
+        <button class="top-link" id="btnLiked" type="button">
+          <svg><use href="#i-heart" /></svg>
+          <span>Моя музыка</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <nav class="side-nav">
+          <button class="side-link side-link-wave" data-view="wave" type="button">
+            <svg><use href="#i-wave" /></svg><span>Моя волна</span>
+            <span class="wave-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </nav>
+        <nav class="side-nav side-nav-main">
+          <button class="side-link is-active" data-view="home" type="button">
+            <svg><use href="#i-home" /></svg><span>Главная</span>
+          </button>
+          <button class="side-link" data-view="trending" type="button">
+            <svg><use href="#i-fire" /></svg><span>Тренды</span>
+          </button>
+          <button class="side-link" data-view="liked" type="button">
+            <svg><use href="#i-heart" /></svg><span>Моя музыка</span>
+          </button>
+        </nav>
+        <nav class="side-nav side-nav-settings">
+          <button class="side-link" data-view="settings" type="button">
+            <svg><use href="#i-settings" /></svg><span>Настройки</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="wave-hero" id="waveHero" hidden>
+          <div class="wave-visual" id="waveVisual" aria-hidden="true"></div>
+          <div class="wave-hero-inner">
+            <span class="hero-kicker wave-kicker"><svg><use href="#i-wave" /></svg>Персональное радио</span>
+            <h1 class="wave-title">Моя волна</h1>
+            <p class="wave-sub" id="waveSub">Бесконечный поток музыки, который подстраивается под ваш вкус: похожие исполнители, любимые жанры и немного неожиданных находок.</p>
+            <div class="wave-mode-row" id="waveModeRow">
+              <button class="wave-mode-label is-active" id="waveModeWave" type="button" data-wave-mode="wave" aria-pressed="true">Моя волна</button>
+              <button class="switch" id="waveAiToggle" type="button" role="switch" aria-checked="false" aria-label="ИИ-рекомендации в «Моей волне»" title="Переключить между волной и ИИ-рекомендациями">
+                <span class="switch-thumb"></span>
+              </button>
+              <button class="wave-mode-label wave-mode-label-ai" id="waveModeAi" type="button" data-wave-mode="ai" aria-pressed="false"><svg><use href="#i-spark" /></svg>ИИ-рекомендации</button>
+            </div>
+            <div class="wave-actions">
+              <button class="btn btn-primary" id="wavePlay" type="button">
+                <svg><use href="#i-play" /></svg><span id="wavePlayLabel">Слушать волну</span>
+              </button>
+              <button class="btn btn-ghost" id="waveRefresh" type="button" title="Собрать новую волну">
+                <svg><use href="#i-refresh" /></svg><span id="waveRefreshLabel">Новая волна</span>
+              </button>
+            </div>
+            <p class="wave-hint" id="waveHint"></p>
+          </div>
+        </section>
+
+        <section class="hero" id="hero">
+          <div class="hero-glow"></div>
+          <div class="hero-inner">
+            <span class="hero-kicker">Слушать сейчас</span>
+            <h1 class="hero-title">Музыка, которую<br />загрузили люди</h1>
+            <p class="hero-sub">Миллионы треков от независимых артистов. Включите и слушайте.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroPlay" type="button">
+                <svg><use href="#i-play" /></svg><span>Слушать тренды</span>
+              </button>
+              <button class="btn btn-ghost" id="heroShuffle" type="button">
+                <svg><use href="#i-shuffle" /></svg><span>Перемешать</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="section-head">
+            <h2 id="sectionTitle">Сейчас в тренде</h2>
+            <span class="section-meta" id="sectionMeta"></span>
+          </div>
+
+          <section class="settings" id="settingsView" hidden>
+            <section class="settings-card settings-ai">
+              <div class="settings-card-head">
+                <span class="recs-icon"><svg><use href="#i-spark" /></svg></span>
+                <div class="settings-card-heading">
+                  <h3 class="settings-card-title">ИИ-рекомендации</h3>
+                  <p class="settings-card-sub" id="settingsAiSub">Загружаем настройки…</p>
+                </div>
+                <button class="recs-btn" id="settingsAiRetry" type="button" hidden>
+                  <svg><use href="#i-refresh" /></svg><span>Повторить</span>
+                </button>
+              </div>
+
+              <form class="ai-config" id="aiConfig" autocomplete="off" novalidate>
+                <div class="ai-config-grid">
+                  <div class="ai-field">
+                    <label for="aiProvider">Провайдер</label>
+                    <select id="aiProvider"></select>
+                  </div>
+                  <div class="ai-field">
+                    <label for="aiModel">Модель</label>
+                    <input id="aiModel" type="text" spellcheck="false" placeholder="Название модели" />
+                  </div>
+                  <div class="ai-field ai-field-wide">
+                    <label for="aiKey">API-ключ</label>
+                    <div class="ai-key-wrap">
+                      <input id="aiKey" type="password" spellcheck="false" autocomplete="new-password" placeholder="Вставьте API-ключ" />
+                      <button class="ai-key-toggle" id="aiKeyToggle" type="button">Показать</button>
+                    </div>
+                  </div>
+                  <div class="ai-field ai-field-wide" id="aiBaseField" hidden>
+                    <label for="aiBaseUrl">Базовый URL API (OpenAI-совместимый, обычно с «/v1» на конце)</label>
+                    <input id="aiBaseUrl" type="url" spellcheck="false" placeholder="https://api.example.com/v1" />
+                  </div>
+                </div>
+                <div class="ai-config-error" id="aiConfigError" hidden></div>
+                <div class="ai-config-foot">
+                  <p class="ai-config-note">Ключ хранится только на этом компьютере и используется лишь для запросов к выбранному провайдеру. Готовые рекомендации появляются в «Моей волне».</p>
+                  <button class="btn btn-ghost recs-small-btn" id="aiClear" type="button" hidden>Удалить ключ</button>
+                  <button class="btn btn-primary recs-small-btn" id="aiSave" type="submit">Сохранить</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="blocked-artists settings-card" id="blockedArtists">
+              <div class="blocked-head">
+                <span class="blocked-icon"><svg><use href="#i-ban" /></svg></span>
+                <div class="blocked-heading">
+                  <h3 class="blocked-title">Скрытые исполнители</h3>
+                  <p class="blocked-sub" id="blockedArtistsMeta"></p>
+                </div>
+                <button class="blocked-restore-all" id="blockedRestoreAll" type="button" hidden>Вернуть всех</button>
+              </div>
+              <div class="blocked-chips" id="blockedArtistsList"></div>
+              <div class="blocked-empty" id="blockedArtistsEmpty" hidden></div>
+            </section>
+
+            <section class="settings-card">
+              <div class="blocked-head">
+                <span class="blocked-icon"><svg><use href="#i-clock" /></svg></span>
+                <div class="blocked-heading">
+                  <h3 class="blocked-title">Данные и персонализация</h3>
+                  <p class="blocked-sub">Хранятся только на этом компьютере и помогают «Моей волне» подстраиваться под вас</p>
+                </div>
+              </div>
+              <div class="settings-rows">
+                <div class="settings-row">
+                  <div class="settings-row-text">
+                    <span class="settings-row-title">История прослушиваний</span>
+                    <span class="settings-row-sub" id="historyMeta"></span>
+                  </div>
+                  <button class="settings-action" id="clearHistory" type="button">Очистить</button>
+                </div>
+                <div class="settings-row">
+                  <div class="settings-row-text">
+                    <span class="settings-row-title">Дизлайки в «Моей волне»</span>
+                    <span class="settings-row-sub" id="waveBannedMeta"></span>
+                  </div>
+                  <button class="settings-action" id="clearWaveDislikes" type="button">Сбросить</button>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section class="search-playlists" id="searchPlaylists" hidden>
+            <div class="sub-head">
+              <h3 class="sub-title">Плейлисты</h3>
+              <span class="sub-meta" id="searchPlaylistsMeta"></span>
+              <div class="strip-actions">
+                <button class="strip-more" id="searchPlaylistsMore" type="button" hidden>Показать ещё</button>
+                <button class="strip-btn" id="searchPlaylistsPrev" type="button" aria-label="Пролистать назад" disabled>
+                  <svg><use href="#i-chevron-left" /></svg>
+                </button>
+                <button class="strip-btn" id="searchPlaylistsNext" type="button" aria-label="Пролистать вперёд" disabled>
+                  <svg><use href="#i-chevron-right" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="playlists playlist-strip" id="searchPlaylistsGrid"></div>
+          </section>
+
+          <div class="sub-head search-tracks-head" id="searchTracksHead" hidden>
+            <h3 class="sub-title">Треки</h3>
+          </div>
+
+          <section class="playlist-hero" id="playlistHero" hidden>
+            <div class="playlist-cover-wrap">
+              <img class="playlist-cover" id="playlistCover" alt="" />
+              <span class="playlist-cover-icon"><svg><use href="#i-playlist" /></svg></span>
+            </div>
+            <div class="playlist-info">
+              <button class="playlist-back" id="playlistBack" type="button">← На главную</button>
+              <h3 class="playlist-title" id="playlistTitle"></h3>
+              <div class="playlist-author" id="playlistAuthor"></div>
+              <div class="playlist-meta" id="playlistMeta"></div>
+              <div class="playlist-actions">
+                <button class="btn btn-primary" id="playlistPlay" type="button" disabled>
+                  <svg><use href="#i-play" /></svg><span>Слушать плейлист</span>
+                </button>
+                <button class="btn btn-ghost" id="playlistShuffle" type="button" disabled>
+                  <svg><use href="#i-shuffle" /></svg><span>Перемешать</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <div class="chips" id="chips"></div>
+
+          <div class="recs-status wave-status" id="recStatus" hidden></div>
+          <div class="track-list rec-list" id="recList" hidden></div>
+
+          <div class="recs-status wave-status" id="waveStatus" hidden></div>
+          <div class="track-list wave-list" id="waveList" hidden></div>
+
+          <div class="track-list" id="trackList"></div>
+          <button class="btn btn-ghost load-more" id="loadMore" type="button" hidden>Показать ещё</button>
+        </section>
+      </main>
+    </div>
+
+    <footer class="player" id="player">
+      <div class="player-track">
+        <div class="player-art" id="playerArt">
+          <svg class="player-art-empty"><use href="#i-cloud" /></svg>
+        </div>
+        <div class="player-meta">
+          <span class="player-title" id="playerTitle">Ничего не играет</span>
+          <span class="player-artist" id="playerArtist">Выберите трек</span>
+        </div>
+        <button class="icon-btn like-btn" id="playerLike" type="button" title="В мою музыку">
+          <svg><use href="#i-heart" /></svg>
+        </button>
+        <button class="like-btn dislike-btn" id="playerDislike" type="button" title="Не нравится — убрать трек и его исполнителя из волны" hidden>
+          <svg><use href="#i-dislike" /></svg>
+        </button>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="icon-btn small" id="btnShuffle" type="button" title="Перемешать">
+            <svg><use href="#i-shuffle" /></svg>
+          </button>
+          <button class="icon-btn" id="btnPrev" type="button" title="Предыдущий трек">
+            <svg><use href="#i-prev" /></svg>
+          </button>
+          <button class="play-btn" id="btnPlay" type="button" title="Играть / пауза">
+            <svg class="icon-play"><use href="#i-play" /></svg>
+            <svg class="icon-pause"><use href="#i-pause" /></svg>
+            <span class="play-spinner"></span>
+          </button>
+          <button class="icon-btn" id="btnNext" type="button" title="Следующий трек">
+            <svg><use href="#i-next" /></svg>
+          </button>
+          <button class="icon-btn small" id="btnRepeat" type="button" title="Повтор">
+            <svg><use href="#i-repeat" /></svg>
+          </button>
+        </div>
+
+        <div class="player-wave">
+          <span class="time" id="timeCurrent">0:00</span>
+          <canvas id="waveform" class="waveform" aria-label="Позиция трека"></canvas>
+          <span class="time" id="timeTotal">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button class="icon-btn" id="btnMute" type="button" title="Звук">
+          <svg><use href="#i-volume" /></svg>
+        </button>
+        <input class="volume" id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Громкость" />
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="ctx-menu" id="artistMenu" role="menu" aria-label="Действия с исполнителем" hidden>
+      <div class="ctx-menu-head">
+        <span class="ctx-menu-kicker">Исполнитель</span>
+        <span class="ctx-menu-name" id="artistMenuName"></span>
+      </div>
+      <div class="ctx-menu-sep"></div>
+      <button class="ctx-menu-item" id="artistMenuToggle" type="button" role="menuitem">
+        <svg><use id="artistMenuIcon" href="#i-ban" /></svg>
+        <span class="ctx-menu-item-text">
+          <span class="ctx-menu-item-label" id="artistMenuLabel"></span>
+          <span class="ctx-menu-item-hint" id="artistMenuHint"></span>
+        </span>
+      </button>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <script src="/vendor/hls.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
