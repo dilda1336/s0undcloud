@@ -547,7 +547,7 @@ function toggleLike(track) {
   if (isLiked(track.id)) {
     state.liked = state.liked.filter((t) => t.id !== track.id);
   } else {
-    // Пояснение ИИ («reason») в «Моей музыке» не храним.
+    // Пояснение ИИ («reason») в лайках не храним — оно нужно только в подборке.
     const entry = { ...track };
     delete entry.reason;
     state.liked = [entry, ...state.liked];
@@ -560,8 +560,15 @@ function toggleLike(track) {
     renderLiked({ keepScroll: true });
   }
   if (state.view === 'wave') {
-    // Лайк рекомендованного трека не должен пересобирать подборку на месте.
-    if (state.waveMode === 'ai' && state.ai.tracks.length) state.ai.sig = likedSig();
+    if (state.waveMode === 'ai') {
+      // Лайк рекомендованного трека не должен пересобирать подборку на месте;
+      // а вот первый лайк при пустой подборке — повод её загрузить.
+      if (state.ai.tracks.length && state.liked.length > 0) {
+        state.ai.sig = likedSig();
+      } else {
+        renderRecs();
+      }
+    }
     updateWaveUI();
   }
 }
@@ -2512,7 +2519,14 @@ function setWaveMode(mode) {
   writeStorage(STORAGE.waveMode, next);
   if (next === 'ai') {
     // Бесконечную волну останавливаем, но играющий трек не прерываем.
+    const waveWasActive = state.wave.active;
     endWaveSession();
+    if (waveWasActive && !state.ai.tracks.length) {
+      // Пока ИИ-подборка не загрузилась, в очереди остаётся только текущий трек.
+      state.queue = state.current ? [state.current] : [];
+      state.index = state.current ? 0 : -1;
+      markActiveRows();
+    }
     renderWave();
     ensureAiConfig().then(() => {
       if (state.view === 'wave' && state.waveMode === 'ai') renderRecs();
@@ -3660,7 +3674,7 @@ els.playerArtist.addEventListener('click', () => {
   if (state.current?.artistUrl) window.open(state.current.artistUrl, '_blank', 'noopener');
 });
 
-// скрытые исполнители: чипсы в «Моей музыке» и контекстное меню по ПКМ
+// скрытые исполнители: чипсы в «Настройках» и контекстное меню по ПКМ
 els.blockedArtistsList.addEventListener('click', (event) => {
   const chip = event.target.closest('[data-unblock-artist]');
   if (!chip) return;
